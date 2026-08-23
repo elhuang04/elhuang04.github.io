@@ -6,137 +6,165 @@
   <title>Elizabeth Huang | Portfolio</title>
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script src="scripts/filterTags.js" defer></script>
   <script src="scripts/navBar.js" defer></script>
-  <script src="scripts/applyCardLabels.js" defer></script>
-  <script src="scripts/showHideGallery.js" defer></script>
+  <style>
+    .art-image {
+      display: block;
+      width: 100%;
+      max-height: 600px;
+      object-fit: cover;
+      border-radius: 0.75rem;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .art-gallery-row {
+      display: grid;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .art-gallery-block {
+      gap: 0;
+      margin-bottom: 3rem;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 1rem;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .art-gallery-block img,
+    .art-gallery-block .art-image {
+      border-radius: 0 !important;
+      margin: 0;
+      display: block;
+    }
+
+    .art-gallery-row img {
+      width: 100%;
+      max-height: 600px;
+      object-fit: cover;
+      display: block;
+      border-radius: 0.75rem;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    @media (min-width: 768px) {
+      .art-gallery-row--single {
+        grid-template-columns: 1fr;
+      }
+
+      .art-gallery-row--double {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .art-gallery-row--four {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 767px) {
+      .art-gallery-row {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+    }
+  </style>
 </head>
 <body class="bg-white text-gray-800 font-sans">
 
-<!-- Navbar -->
-<nav id="navbar" class="fixed top-4 left-0 right-0 mx-4 transition-all duration-300 px-10 md:px-40 py-4 flex justify-between items-center bg-white/30 backdrop-blur-md rounded-xl shadow z-50">
-  <h2 class="text-xl font-bold">Elizabeth Huang</h2>
-  <ul class="flex space-x-6">
-    <li><a href="/index.html#banner" class="hover:text-blue-600">Home</a></li>
-    <li><a href="/index.html#projects" class="hover:text-blue-600">Project Links</a></li>
-    <li><a href="/index.html#about" class="hover:text-blue-600">About</a></li>
-    <li><a href="/index.html#contact" class="hover:text-blue-600">Contact</a></li>
-  </ul>
-</nav>
+  <nav id="navbar" class="nav-shell fixed top-4 left-0 right-0 mx-4 z-50 transition-all duration-300">
+    <div class="flex items-center justify-between gap-6 px-4 md:px-8 py-3">
+      <h2 class="text-xl font-bold m-0">
+        <a href="index.html#home" class="nav-brand inline-flex items-center justify-center" aria-label="Go to home">
+          <img class="icon" alt="custom blue home icon" src="./icons/home.svg">
+        </a>
+      </h2>
 
-<!-- Main Content -->
-<main class="pt-40 pb-20 px-10 md:px-40 max-w-screen-xl mx-auto">
+      <div class="flex items-center gap-4 md:gap-6">
+        <ul class="nav-links">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
 
-  <!-- Back Button -->
-  <a href="index.html" class="inline-block text-sm text-blue-600 hover:underline mb-10">&larr; Back to Home</a>
-
-  
-  <div class="grid grid-cols-1 md:grid-cols-1 gap-12">
-    <div class="md:col-span-1 space-y-8">
-      <!-- Hero Image -->
-      <img src="art/1.png" 
-        alt="Project visual" 
-        class="w-full rounded-xl shadow-lg object-cover max-h-[600px]" 
-      />
-    </div>
-    <div class="md:col-span-1 space-y-8">
-      <!-- Hero Image -->
-      <img src="art/2.png" 
-        alt="Project visual" 
-        class="w-full rounded-xl shadow-lg object-cover max-h-[600px]" 
-      />
-    </div>
-    <div class="md:col-span-1 space-y-8">
-      <!-- Hero Image -->
-      <img src="art/3.png" 
-        alt="Project visual" 
-        class="w-full rounded-xl shadow-lg object-cover max-h-[600px]" 
-      />
-    </div>
-  </div>
-
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-    <div class="md:col-span-1 space-y-8">
-      <!-- Hero Image -->
-      <!-- <img src="art/07 (ext).png" 
-        alt="Project visual" 
-        class="w-full rounded-xl shadow-lg object-cover max-h-[600px]" 
-      />
-    </div>
-    <div class="md:col-span-1 space-y-8"> -->
-      <!-- Hero Image -->
-      <!-- <img src="art/moonphases.jpg" 
-        alt="Project visual" 
-        class="w-full rounded-xl shadow-lg object-cover max-h-[600px]" 
-      />
-    </div>
-        <div class="md:col-span-1 space-y-8"> -->
-      <!-- Hero Image -->
-      <img src="art/ee1.jpg" 
-        alt="Project visual" 
-        class="w-full rounded-xl shadow-lg object-cover max-h-[600px]" 
-      />
-    </div>
-    <div class="md:col-span-1 space-y-8">
-      <!-- Hero Image -->
-      <img src="art/ee2.PNG" 
-        alt="Project visual" 
-        class="w-full rounded-xl shadow-lg object-cover max-h-[600px]" 
-      />
-    </div>
-  </div>
-  <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
-    <div class="md:col-span-1 space-y-8">
-      <!-- Hero Image -->
-      <img src="art/15.PNG" 
-        alt="Project visual" 
-        class="w-full rounded-xl shadow-lg object-cover max-h-[600px]" 
-      />
-    </div>
-    <div class="md:col-span-1 space-y-8">
-      <!-- Hero Image -->
-      <img src="art/sw 01.png" 
-        alt="Project visual" 
-        class="w-full rounded-xl shadow-lg object-cover max-h-[600px]" 
-      />
-    </div>
-    <div class="md:col-span-1 space-y-8">
-      <!-- Hero Image -->
-      <img src="art/sw 02.png" 
-        alt="Project visual" 
-        class="w-full rounded-xl shadow-lg object-cover max-h-[600px]" 
-      />
-    </div>
-        <div class="md:col-span-1 space-y-8">
-      <!-- Hero Image -->
-      <img src="art/TeenCo Zine Cover 22.jpg" 
-        alt="Project visual" 
-        class="w-full rounded-xl shadow-lg object-cover max-h-[600px]" 
-      />
-    </div>
-  </div>
-
-</main>
-
-<!-- Footer -->
-<footer id="contact" class="bg-gray-100 py-20 px-10 md:px-40">
-  <div class="max-w-screen-xl mx-auto">
-    <div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left space-y-6 md:space-y-0">
-      <ul class="flex space-x-8 text-base">
-        <li><a rel="noopener" href="https://linkedin.com/in/yourprofile" target="_blank" class="hover:text-blue-600">LinkedIn</a></li>
-        <li><a rel="noopener" href="https://github.com/yourusername" target="_blank" class="hover:text-blue-600">GitHub</a></li>
-        <li><a href="YOUR_RESUME_LINK.pdf" target="_blank" class="hover:text-blue-600">Resume</a></li>
-      </ul>
-      <div class="text-base">
-        <p>elizabeth@email.com</p>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+          <span>☀</span>
+        </button>
       </div>
     </div>
-    <div class="mt-10 text-center text-sm text-gray-500">
-      © 2025 Elizabeth
-    </div>
-  </div>
-</footer>
+  </nav>
 
+  <main class="pt-40 pb-20 px-10 md:px-40 max-w-screen-xl mx-auto">
+    <a href="index.html" class="inline-block text-sm text-blue-600 hover:underline mb-10">&larr; Back to Home</a>
+
+    <div class="art-gallery-row art-gallery-row--single art-gallery-block">
+      <img src="art/1.png" alt="Project visual" class="art-image" />
+      <img src="art/2.png" alt="Project visual" class="art-image" />
+      <img src="art/3.png" alt="Project visual" class="art-image" />
+    </div>
+
+    <div class="art-gallery-row art-gallery-row--double">
+      <img src="art/ee1.jpg" alt="Project visual" class="art-image" />
+      <img src="art/ee2.PNG" alt="Project visual" class="art-image" />
+    </div>
+
+    <div class="art-gallery-row art-gallery-row--four">
+      <img src="art/15.PNG" alt="Project visual" class="art-image" />
+      <img src="art/sw 01.png" alt="Project visual" class="art-image" />
+      <img src="art/sw 02.png" alt="Project visual" class="art-image" />
+      <img src="art/TeenCo Zine Cover 22.jpg" alt="Project visual" class="art-image" />
+    </div>
+  </main>
+
+  <footer id="contact" class="bg-gray-100 py-20">
+    <div class="image-container">
+      <div class="max-w-screen-xl mx-auto px-10 md:px-40">
+        <div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left space-y-6 md:space-y-0">
+          <ul class="flex space-x-8 text-base">
+            <li><a rel="noopener" href="https://www.linkedin.com/in/elhuang04/" target="_blank" class="hover:text-blue-600">LinkedIn</a></li>
+            <li><a rel="noopener" href="https://github.com/elhuang04" target="_blank" class="hover:text-blue-600">GitHub</a></li>
+          </ul>
+
+          <div class="text-base">
+            <a href="mailto:elhuang04@gmail.com" class="hover:text-blue-600">elhuang04@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="mt-10 text-center text-sm text-gray-500">
+          © 2025 Elizabeth Huang
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const toggle = document.getElementById('themeToggle');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const storedTheme = localStorage.getItem('theme');
+      const initialTheme = storedTheme || (prefersDark ? 'dark' : 'light');
+
+      const applyTheme = (theme) => {
+        root.dataset.theme = theme;
+        const isDark = theme === 'dark';
+        toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        toggle.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        toggle.innerHTML = isDark ? '<span>☼</span>' : '<span>☾</span>';
+        localStorage.setItem('theme', theme);
+      };
+
+      applyTheme(initialTheme);
+
+      toggle.addEventListener('click', () => {
+        const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(nextTheme);
+      });
+    })();
+  </script>
 </body>
 </html>

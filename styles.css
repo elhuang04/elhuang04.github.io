@@ -44,8 +44,7 @@ body {
   font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
   font-weight: 300;
   letter-spacing: 0.01em;
-  background-image: radial-gradient(circle at top, rgba(138, 185, 255, 0.12), transparent 36%),
-    radial-gradient(circle at bottom right, rgba(167, 139, 250, 0.08), transparent 28%);
+  background-image: none;
   transition: background 0.2s ease, color 0.2s ease;
 }
 
@@ -189,19 +188,17 @@ html[data-theme="light"] #navbar {
   transform: translateY(-1px);
 }
 
-.background-graphic-1 {
-  position: relative;
-  background-image: linear-gradient(135deg, rgba(10, 14, 20, 0.18), rgba(12, 18, 26, 0.72)), url('blueprint/5.png');
-  background-color: rgba(255, 255, 255, 0.04);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-blend-mode: overlay, normal;
-  overflow: hidden;
+section[id="home"],
+section[id="about"],
+section[id="projects"] {
+  background: var(--bg);
 }
 
+.background-graphic-1,
 html[data-theme="light"] .background-graphic-1 {
-  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(238, 243, 251, 0.9)), url('blueprint/5.png');
+  background-image: none !important;
+  background-color: var(--bg) !important;
+  background-blend-mode: normal !important;
 }
 
 .bold {
