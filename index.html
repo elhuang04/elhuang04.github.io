@@ -12,56 +12,72 @@
   <script src="scripts/applyCardLabels.js" defer></script>
   <script src="scripts/showHideGallery.js" defer></script>
 </head>
-<body class="bg-white text-gray-800 font-sans">
+<body class="font-sans">
 
 <!-- Navbar -->
-<nav id="navbar" class="fixed top-4 left-0 right-0 mx-4 transition-all duration-300 px-10 md:px-40 py-4 flex justify-between items-center bg-white/30 backdrop-blur-md rounded-xl shadow z-50">
-  <h2 class="text-xl font-bold"><a href="#home" class="hover:text-blue-600"><img class="icon" alt="custom blue home icon" src="./icons/home.svg"></a></h2>
-  <ul class="flex space-x-6">
-    <li><a href="#home" class="hover:text-blue-600">Home</a></li>
-    <li><a href="#about" class="hover:text-blue-600">About</a></li>
-    <li><a href="#projects" class="hover:text-blue-600">Project Links</a></li>
-    <li><a href="#contact" class="hover:text-blue-600">Contact</a></li>
-  </ul>
+<nav id="navbar" class="nav-shell fixed top-4 left-0 right-0 mx-4 z-50 transition-all duration-300">
+  <div class="flex items-center justify-between gap-6 px-4 md:px-8 py-3">
+    <h2 class="text-xl font-bold m-0">
+      <a href="#home" class="nav-brand inline-flex items-center justify-center" aria-label="Go to home">
+        <img class="icon" alt="custom blue home icon" src="./icons/home.svg">
+      </a>
+    </h2>
+
+    <div class="flex items-center gap-4 md:gap-6">
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+        <span>☀</span>
+      </button>
+    </div>
+  </div>
 </nav>
 
 <!-- Banner -->
-<section id="home" class="py-48 background-graphic-1">
+<section id="home" class="pt-60 pb-20">
   <div class="image-container">
     <div class="max-w-screen-xl mx-auto px-10 md:px-40 text-left" >
       <!-- <img alt="custom background graphic" src="blueprint/5.png" class="background"/> -->
       <!-- <img alt="custom background graphic" src="blueprint/5.png" class="background-banner" style="clip-path:inherit; overflow:inherit"/> -->
-      <span class="block sm:hidden text-4xl font-semibold mb-6">👋 Hi, <br> I'm Elizabeth Huang.</span>
-      <span class="hidden sm:inline text-4xl font-semibold mb-6">👋 Hi, I'm Elizabeth Huang.</span>
+      <span class="block sm:hidden text-4xl font-semibold mb-6">🐡 Hi, <br> I'm Elizabeth Huang.</span>
+      <span class="hidden sm:inline text-4xl font-semibold mb-6">🐡 Hi, I'm Elizabeth Huang.</span>
 
-      <div class="py-2">
+      <div class="py-2 mt-6">
         <p class="text-base">B.A. Computer Science @ <a class="external" href="https://www.wellesley.edu/">Wellesley College</a></p>
-        <p class="text-base">Previously 2x SWE Intern @ <a class="external" href="https://www.nasa.gov/">NASA</a></p>
+        <p class="text-base">Previously @ <a class="external" href="https://www.nasa.gov/">NASA</a></p>
+        <br>
+        <b><p class="text-base">Currently @ <a class="external" href="https://warnerbrosgames.com/">Warner Bros. Games</a></p></b>
       </div>
-      
-      <div class="space-x-4 py-2">
+      <!-- <div class="space-x-4 py-2">
         <a href="resumes\Resume - Elizabeth Huang - 092325.pdf" target="_self" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Resume</a>
-        <!-- <a href="#" class="px-4 py-2 border border-gray-800 text-gray-800 rounded hover:bg-gray-800 hover:text-white transition group">
-          View all experiences <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
-        </a> -->
-      </div>
+        
+      </div> -->
     </div>
   </div>
 </section>
 
 <!-- About -->
-<section id="about" class="py-20 bg-gray-50">
+<section id="about" class="py-20">
   <div class="max-w-screen-xl mx-auto px-6 md:px-40">
     <h3 class="text-2xl font-bold mb-8 text-center">About Me</h3>
-
-    <p class="text-base mb-4">I'm an <span class="bold">aspiring AI/ML Engineer</span> with a 
-      <a class="external" href="https://wellesley-college.files.svdcdn.com/production/events/commencement/Wellesley-College-Commencement-2025-Program_web.pdf?dm=1751386563">
-      B.A. in Computer Science from Wellesley College.</a>
-      I'm particularly passionate about projects involving <span class="bold">vision capabilities and image processing</span> in applications I can visually see the impact I'm able to create.</p>
     <p class="text-base mb-4">My interest in computer science was sparked through my hobby of 
       <a class="external" href="art.html">digital art and graphic design.</a>
-      I loved playing around with blend modes, filter effects, bezier curves, anti-aliasing, and rasterization, which drew me to image processing and how software can transform <span class="bold">visual data.</span></p>
-    
+      I loved playing around with blend modes, filter effects, bezier curves, anti-aliasing, and rasterization, which grew my interest for image processing and sofware development in general!</span></p>
+    <br>
+    <br>
+    <p class="text-lg mb-4"><b>Curently exploring ...</b></p>
+    <ul class="list-disc list-inside text-base mb-6 pl-5 space-y-2">
+      <li>a2a orchestration and tool routing</li>
+      <li>long-context retrieval for stateful agents</li>
+      <li>multimodal vision‑language and spatial reasoning systems</li>
+      <li>agent eval pipelines, observability</li>
+      <li>scalable production infrastructure for agent workloads</li>
+    </ul>
 </section>
 
 <!-- Projects -->
@@ -584,8 +600,8 @@
             <!-- Image at top, clipped to rounded corners -->
             <div class="h-48 w-full">
               <img 
-                src="https://media.licdn.com/dms/image/D560BAQH-H_MWZzblBg/company-logo_200_200/0/1710253704598/harvardxr_logo?e=2147483647&v=beta&t=xNpMx1_TirSAPyd7PPFtGPewOBmySWF16ChuA3i5bMI"
-                alt="'cs111 thumbnail"
+                src="https://competition.adesignaward.com/award-winner-design-image.php?ID=167298&N=1"
+                alt="'harvardxr"
                 class="w-full h-full object-cover"
               >
             </div>
@@ -686,7 +702,7 @@
         <ul class="flex space-x-8 text-base">
           <li><a rel="noopener" href="https://www.linkedin.com/in/elhuang04/" target="_blank" class="hover:text-blue-600">LinkedIn</a></li>
           <li><a rel="noopener" href="https://github.com/elhuang04" target="_blank" class="hover:text-blue-600">GitHub</a></li>
-          <li><a rel="noopener" href="resumes\Resume - Elizabeth Huang - 092325.pdf" target="_blank" class="hover:text-blue-600">Resume</a></li>
+          <!-- <li><a rel="noopener" href="resumes\Resume - Elizabeth Huang - 092325.pdf" target="_blank" class="hover:text-blue-600">Resume</a></li> -->
         </ul>
 
         <!-- Right Column: Email -->
@@ -703,5 +719,30 @@
   </div>
 </footer>
 
+<script>
+  (() => {
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const storedTheme = localStorage.getItem('theme');
+    const initialTheme = storedTheme || (prefersDark ? 'dark' : 'light');
+
+    const applyTheme = (theme) => {
+      root.dataset.theme = theme;
+      const isDark = theme === 'dark';
+      toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      toggle.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      toggle.innerHTML = isDark ? '<span>☼</span>' : '<span>☾</span>';
+      localStorage.setItem('theme', theme);
+    };
+
+    applyTheme(initialTheme);
+
+    toggle.addEventListener('click', () => {
+      const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(nextTheme);
+    });
+  })();
+</script>
 </body>
 </html>
